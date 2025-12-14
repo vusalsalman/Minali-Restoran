@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ================= ROOT ================= */
+:root{
+  --gold:#d4af37;
+  --dark:#2c2c2c;
+  --gray:#777;
+  --bg:#f7f7f7;
+  --white:#ffffff;
+  --radius:18px;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:var(--white);
+  color:var(--dark);
+}
+
+/* ================= HEADER ================= */
+header{
+  padding:25px 5%;
+  text-align:center;
+  background:linear-gradient(135deg,#faf6e8,#fff);
+}
+
+header h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem;
+}
+
+header span{color:var(--gold);}
+
+/* ================= MENU SECTION ================= */
+.menu-section{
+  padding:60px 5%;
+  background:var(--bg);
+}
+
+/* ===== Filters ===== */
+.filters{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:60px; /* <<< ƏSAS DÜZƏLİŞ */
+}
+
+.filter-btn{
+  padding:10px 26px;
+  border-radius:30px;
+  border:1px solid #ddd;
+  background:var(--white);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+  background:var(--dark);
+  color:var(--gold);
+}
+
+/* ===== Menu Grid ===== */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:70px 25px;
+  
+}
+
+/* ===== Card ===== */
+.menu-card{
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:25px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  transition:.3s;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu-card.hide{display:none;}
+
+.menu-card:hover{
+  transform:translateY(-6px);
+}
+
+/* ===== Image ===== */
+.menu-card img{
+  width:150px;
+  height:150px;
+  object-fit:cover;
+  border-radius:50%;
+  margin-top:-95px;
+  border:5px solid var(--white);
+  background:#fff;
+}
+
+/* ===== Text ===== */
+.menu-card h3{
+  margin:18px 0 6px;
+  font-size:1.2rem;
+}
+
+.menu-card p{
+  font-size:.9rem;
+  color:var(--gray);
+}
+
+/* ===== Price ===== */
+.price{
+  margin-top:auto;
+  font-size:1.2rem;
+  font-weight:600;
+  color:var(--gold);
+}
+
+/* ===== Button ===== */
+.order-btn{
+  display:inline-block;
+  margin-top:5px;
+  padding:10px 26px;
+  border-radius:30px;
+  background:var(--dark);
+  color:var(--gold);
+  text-decoration:none;
+  font-size:.9rem;
+  transition:.3s;
+}
+
+.order-btn:hover{
+  background:var(--gold);
+  color:var(--dark);
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:480px){
+  header h1{font-size:2.1rem;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1><span>Restoran</span> Menyusu</h1>
+</header>
+
+<section class="menu-section">
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">Hamısı</button>
+    <button class="filter-btn" data-filter="salat">Salatlar</button>
+    <button class="filter-btn" data-filter="sorba">Şorbalar</button>
+    <button class="filter-btn" data-filter="isti">İsti yeməklər</button>
+    <button class="filter-btn" data-filter="kabab">Kabablar</button>
+    <button class="filter-btn" data-filter="fastfood">Fastfood</button>
+  </div>
+
+  <!-- MENU -->
+  <div class="menu-grid">
+<!-- ŞALATLAR -->
+    <div class="menu-card salat">
+      <img src="img/01 Salatlar/Çoban salatı.png">
+      <h3>Çoban salatı</h3>
+      <p>Təzə pomidor, xiyar, göyərti</p>
+      <div class="price">6 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card salat">
+      <img src="img/01 Salatlar/Yunan salatı.png">
+      <h3>Yunan salatı</h3>
+      <p>Pomidor, xiyar, qırmızı soğan, bolqar bibəri, feta pendiri, zeytun, zeytun yağı, limon suyu, duz, qara istiot, </p>
+      <div class="price">7 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card salat">
+      <img src="img/01 Salatlar/Payatx salatı.png">
+      <h3>Paytaxt salatı</h3>
+      <p>Qaynadılmış kartof, yerkökü, yaşıl noxud, turşu xiyar, qaynadılmış yumurta, toyuq əti, mayonez, duz.  </p>
+      <div class="price">7 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card salat">
+      <img src="img/01 Salatlar/Manqal salatı.png">
+      <h3>Manqal salatı</h3>
+      <p>Manqalda qızardılmış pomidor, badımcan, bolqar bibəri, qırmızı soğan, göyərti, zeytun yağı, duz, istiot.  </p>
+      <div class="price">5 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card salat">
+      <img src="img/01 Salatlar/Vişnəli-pomidor salatı.png">
+      <h3>Vişnəli pomidor salatı</h3>
+      <p>Pomidor, vişnə, qırmızı soğan, zeytun yağı, duz, qara istiot, limon suyu.  </p>
+      <div class="price">7 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card salat">
+      <img src="img/01 Salatlar/Toyuq salatı.png">
+      <h3>Toyuq salatı</h3>
+      <p>Qaynadılmış toyuq əti, turşu xiyar, qaynadılmış yumurta, mayonez, yerkökü, , duz, istiot.  </p>
+      <div class="price">6 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+
+
+
+<!-- ŞORBALAR -->
+
+
+
+    <div class="menu-card sorba">
+      <img src="img/03 Şorbalar/Dovğa.png">
+      <h3>Dovğa</h3>
+      <p>Qatıq, yumurta, düyü, noxud, göyərti (ispanaq, keşniş, şüyüd).  </p>
+      <div class="price">5 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card sorba">
+      <img src="img/03 Şorbalar/Girs.png">
+      <h3>Girs</h3>
+      <p>Un, yağ, su, duz,mal əti.   </p>
+      <div class="price">7 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card sorba">
+      <img src="img/03 Şorbalar/Küftəli əriştə.png">
+      <h3>Küftəli əriştə</h3>
+      <p>Küftə (qiymə, soğan, ədviyyatlar), əriştə, göyərti.     </p>
+      <div class="price">7 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card sorba">
+      <img src="img/03 Şorbalar/Mərci şorbası.png">
+      <h3>Mərci şorbası</h3>
+      <p>Qırmızı mərci, soğan, kök, kartof, pomidor pastası, duz, istiot.  
+     </p>
+      <div class="price">5 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card sorba">
+      <img src="img/03 Şorbalar/Pomidor şorbası.png">
+      <h3>Pomidor şorbası</h3>
+      <p>Karamelize edilmiş pomidor şorbası  
+     </p>
+      <div class="price">5 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card sorba">
+      <img src="img/03 Şorbalar/Toyuq şorbası.png">
+      <h3>Toyuq şorbası</h3>
+      <p>Toyuq əti, kök, kartof, soğan, ədviyyatlar.   
+     </p>
+      <div class="price">5 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+
+
+
+
+<!-- İSTİ YEMƏKLƏR -->
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Piti.png">
+      <h3>Piti</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">10 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Dana nar qovurma.png">
+      <h3>Dana nar qovurma</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">16 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Dana qovurma.png">
+      <h3>Dana qovurma</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">14 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Dopu dolması.png">
+      <h3>Tənək dolması (dopuda) </h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">7 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Langet.png">
+      <h3>Langet</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">12 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Quzu nar qovurma.png">
+      <h3>Quzu nar qovurma</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">18 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Quzu qovurma.png">
+      <h3>Quzu qovurma</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">16 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Quzu sacı.png">
+      <h3>Quzu sacı</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">42 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Tabaka.png">
+      <h3>Tabaka</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">22 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Toyuq çığırtması.png">
+      <h3>Toyuq çığırtması</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">25 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Xaş.png">
+      <h3>Xaş</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">13 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+    <div class="menu-card isti">
+      <img src="img/04 İsti yeməklər/Xəngəl.png">
+      <h3>Yarpaq xəngəli</h3>
+      <!-- <p>Quzu əti, tərəvəzlər</p> -->
+      <div class="price">12 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+
+
+
+
+    <div class="menu-card kabab">
+      <img src="https://images.unsplash.com/photo-1625944525533-473f1a3f6f7f">
+      <h3>Lülə kabab</h3>
+      <p>Quzu qiyməsi, quyruq</p>
+      <div class="price">8 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+
+    <div class="menu-card fastfood">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+      <h3>Kartof Fri</h3>
+      <p>Xırtıldayan kartof</p>
+      <div class="price">4 AZN</div>
+      <a href="#" class="order-btn">Sifariş et</a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+const btns=document.querySelectorAll(".filter-btn");
+const cards=document.querySelectorAll(".menu-card");
+
+btns.forEach(btn=>{
+  btn.onclick=()=>{
+    btns.forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    const f=btn.dataset.filter;
+    cards.forEach(c=>{
+      c.classList.remove("hide");
+      if(f!=="all" && !c.classList.contains(f)){
+        c.classList.add("hide");
+      }
+    });
+  };
+});
+</script>
+
+</body>
+</html>
